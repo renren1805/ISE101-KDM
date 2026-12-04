@@ -3,9 +3,10 @@ import {
   StyleSheet,
   Text,
   View,
-  ScrollView,
+  Pressable,
 } from "react-native";
 import AnnouncementCard from "./AnnouncementCard";
+import CampusBanner from "./CampusBanner";
 type AnnouncementItem = {
   id: string;
   title: string;
@@ -50,25 +51,33 @@ export default function AnnouncementPanel() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>
-        Campus Announcements
-      </Text>
+      <View style={styles.overview}>
+        <Text style={styles.heading}>Campus Announcements</Text>
+        <Text style={styles.subheading}>Stay updated with the latest campus news.</Text>
+        <Pressable accessibilityRole="button" style={styles.viewAllButton}>
+          <Text style={styles.viewAllText}>View All Announcements</Text>
+        </Pressable>
+        <CampusBanner />
+      </View>
 
-      <Text style={styles.counter}>
-        Unread Announcements: {unreadCount}
-      </Text>
+      <View style={styles.summary}>
+        <Text style={styles.summaryTitle}>Announcement Utility Test</Text>
+        <Text style={styles.summaryText}>Total Announcements: {announcements.length}</Text>
+        <Text style={styles.summaryText}>Unread Announcements: {unreadCount}</Text>
+        <Text style={styles.summaryText}>• Enrollment Reminder</Text>
+      </View>
 
-      <ScrollView>
-        {announcements.map((announcement) => (
-          <AnnouncementCard
-            key={announcement.id}
-            title={announcement.title}
-            category={announcement.category}
-            read={announcement.read}
-            onMarkRead={() => handleMarkRead(announcement.id)}
-          />
-        ))}
-      </ScrollView>
+      <Text style={styles.counter}>Campus Announcements</Text>
+
+      {announcements.map((announcement) => (
+        <AnnouncementCard
+          key={announcement.id}
+          title={announcement.title}
+          category={announcement.category}
+          read={announcement.read}
+          onMarkRead={() => handleMarkRead(announcement.id)}
+        />
+      ))}
     </View>
   );
 }
@@ -76,16 +85,57 @@ export default function AnnouncementPanel() {
 const styles = StyleSheet.create({
   container: {
     width: "100%",
-    marginTop: 24,
+    marginTop: 8,
   },
   heading: {
     fontSize: 21,
     fontWeight: "700",
-    marginBottom: 10,
+    color: "#1F2937",
+  },
+  subheading: {
+    fontSize: 14,
+    color: "#64748B",
+    marginTop: 4,
+  },
+  overview: {
+    backgroundColor: "#FFFFFF",
+    borderWidth: 3,
+    borderColor: "#EF4444",
+    borderRadius: 0,
+    padding: 12,
+  },
+  viewAllButton: {
+    backgroundColor: "#2563EB",
+    borderRadius: 8,
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 44,
+    marginTop: 12,
+  },
+  viewAllText: {
+    color: "#FFFFFF",
+    fontWeight: "700",
+  },
+  summary: {
+    backgroundColor: "#EEF2F5",
+    borderRadius: 8,
+    padding: 16,
+    marginTop: 12,
+  },
+  summaryTitle: {
+    fontSize: 16,
+    fontWeight: "700",
+    marginBottom: 8,
+  },
+  summaryText: {
+    fontSize: 14,
+    color: "#475569",
+    lineHeight: 20,
   },
   counter: {
     fontSize: 15,
     fontWeight: "600",
+    marginTop: 16,
     marginBottom: 12,
     color: "#2563EB",
   },
