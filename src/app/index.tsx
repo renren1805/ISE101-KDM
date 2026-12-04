@@ -17,7 +17,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   scroll: {
     flex: 1,
-    backgroundColor: '#F5F7FA',
+    backgroundColor: '#d1fbcd',
   },
   container: {
     alignItems: 'center',
